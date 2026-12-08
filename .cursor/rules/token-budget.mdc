@@ -1,0 +1,14 @@
+---
+description: Keep agent context small — one platform, no build artifacts, short reads
+alwaysApply: true
+---
+
+# Token budget
+
+- Stay in one tree. iOS → `apps/ios`. Android → `apps/android`. Web → `web`. Contracts → `packages/contracts`. Do not search the repo root unless the task crosses those trees.
+- Grep with a path. Read the matching lines, not the whole file. Skip files you will not edit.
+- Never open `.derivedData`, `build/`, `.gradle`, `node_modules`, `.next`, or `*.xcodeproj`. iOS project shape lives in `apps/ios/project.yml`.
+- Do not read `Localizable.xcstrings` or `package-lock.json` end to end. Grep the key you need.
+- Open `docs/AGENTS.md` only for architecture, API, or release work.
+- One verify command. Do not paste build logs. Quote the first error line if it fails.
+- Short replies. No recap of the plan.

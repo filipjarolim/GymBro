@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "name": "GymBro",
+    "slug": "gymbro",
+    "tagline": "Native workout tracker with wger exercises",
+    "bundleIdentifier": "com.filipjarolim.GymBro",
+    "applicationId": "com.filipjarolim.gymbro",
+    "appGroupIdentifier": "group.com.filipjarolim.gymbro",
+    "defaultAPIBaseURL": "https://web-one-opal-24.vercel.app",
+    "websitePath": "/"
+  },
+  "compatibility": {
+    "minIOS": "26.0",
+    "minAndroid": "26",
+    "minAPIVersion": "1.0.0",
+    "supportedAPIVersions": ["1.0.0"]
+  },
+  "api": {
+    "versionPrefix": "/api/v1",
+    "routes": {
+      "health": "/api/health",
+      "config": "/api/v1/config",
+      "compatibility": "/api/v1/compatibility",
+      "authSession": "/api/v1/auth/session",
+      "googleStart": "/api/v1/auth/google/start",
+      "googleCallback": "/api/v1/auth/google/callback",
+      "googleFinish": "/api/v1/auth/google/finish",
+      "me": "/api/v1/me",
+      "entitlements": "/api/v1/entitlements",
+      "appleSubscriptionVerify": "/api/v1/subscriptions/apple/verify",
+      "socialOverview": "/api/v1/social/overview",
+      "socialInvites": "/api/v1/social/invites",
+      "socialInviteRedeem": "/api/v1/social/invites/redeem",
+      "socialLink": "/api/v1/social/links/:id",
+      "socialActivities": "/api/v1/social/activities",
+      "socialConversations": "/api/v1/social/conversations",
+      "socialMessages": "/api/v1/social/conversations/:id/messages",
+      "foodSearch": "/api/v1/food/search"
+    }
+  },
+  "legal": {
+    "publisher": "Filip Jarolim",
+    "productName": "GymBro",
+    "effectiveDate": "2026-10-05",
+    "jurisdiction": "Czech Republic",
+    "contactNote": "Support and legal inquiries: use the contact method listed on the App Store product page for GymBro."
+  },
+  "dataSources": {
+    "exercises": {
+      "provider": "wger.de",
+      "url": "https://wger.de",
+      "attribution": "Exercise metadata from the wger open API; individual entries may include license fields from contributors."
+    },
+    "food": {
+      "provider": "Open Food Facts and USDA FoodData Central",
+      "url": "https://world.openfoodfacts.org",
+      "attribution": "Packaged foods and product photos come from Open Food Facts. GymBeam flavour variants come from the GymBeam catalog. Generic foods come from USDA FoodData Central when USDA_FDC_API_KEY is set on the server."
+    }
+  },
+  "features": {
+    "auth": { "status": "available", "providers": ["google"], "note": "Runtime status is overridden by publicConfig() when Vercel auth env is missing." },
+    "sync": { "status": "planned", "storage": "cloud_database" },
+    "monetization": {
+      "status": "planned",
+      "enforcement": false,
+      "models": ["subscription"]
+    }
+  },
+  "monetization": {
+    "products": {
+      "proMonthly": "com.filipjarolim.GymBro.pro.monthly",
+      "proYearly": "com.filipjarolim.GymBro.pro.yearly"
+    },
+    "plans": {
+      "free": {
+        "entitlements": [
+          "workoutTracking",
+          "foodDiary",
+          "supplements",
+          "basicJournal",
+          "broPresence"
+        ],
+        "limits": {
+          "broMessagesPerWeek": 25,
+          "historyDays": 180
+        }
+      },
+      "pro": {
+        "entitlements": [
+          "workoutTracking",
+          "foodDiary",
+          "supplements",
+          "basicJournal",
+          "broPresence",
+          "broAIChat",
+          "advancedInsights",
+          "unlimitedHistory"
+        ],
+        "limits": {
+          "broMessagesPerWeek": -1,
+          "historyDays": -1
+        },
+        "plannedEntitlements": ["dataExport", "cloudSync"]
+      }
+    }
+  }
+}

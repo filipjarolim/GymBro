@@ -1,0 +1,26 @@
+# Build output and generated projects. Agent must not read these.
+.derivedData/
+DerivedData/
+build/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.dSYM/
+*.pcm
+
+# Web / Android caches
+web/node_modules/
+web/.next/
+web/.vercel/
+apps/android/.gradle/
+apps/android/build/
+apps/android/app/build/
+apps/android/.idea/
+*.iml
+captures/
+
+# Secrets
+.env
+.env.*
+*.p12
+*.mobileprovision

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "description": "Cross-platform design tokens. iOS values are canonical; Android/Compose interprets the same numbers. Edit this file, then run ./scripts/sync-contracts.sh.",
+  "colors": {
+    "forest": "#1B4332",
+    "forestSoft": "#2D6A4F",
+    "mist": "#F7F9F7",
+    "manAccent": "#4172FB",
+    "womanAccent": "#E3336B",
+    "surfaceLight": "#FFFFFF",
+    "backgroundDark": "#0F1512",
+    "surfaceDark": "#162019",
+    "forestWashTop": "#B8D1B2",
+    "forestWashMid": "#D9E0D1"
+  },
+  "spacing": {
+    "xxs": 4,
+    "xs": 6,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 20,
+    "xxl": 24,
+    "xxxl": 32
+  },
+  "radius": {
+    "chip": 10,
+    "control": 12,
+    "card": 16,
+    "panel": 20,
+    "sheet": 28,
+    "homeCard": 24
+  },
+  "screen": {
+    "horizontal": 20,
+    "section": 16,
+    "bottomScrollClearance": 120,
+    "cardPadding": 16,
+    "homeCardPadding": 18,
+    "tapTarget": 44
+  }
+}

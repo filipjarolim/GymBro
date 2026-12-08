@@ -1,0 +1,30 @@
+---
+description: GymBro cross-platform architecture — separate native apps, shared brain
+alwaysApply: true
+---
+
+# Cross-platform: separate apps, shared brain
+
+GymBro is **native iOS (SwiftUI) + native Android (Compose)** in one monorepo. Do not rewrite to Expo/RN or merge platform UI into one binary.
+
+## Layout
+
+- `apps/ios/` — SwiftUI, widgets, Live Activity, App Intents, App Group. Xcode / xcodegen only.
+- `apps/android/` — Jetpack Compose. Gradle only. Never link Android sources into the iOS target.
+- `packages/contracts/` — source of truth (`metadata.json`, `openapi.yaml`).
+- `web/` — shared Vercel API, legal, remote config.
+
+## Shared vs not shared
+
+| Shared | Not shared |
+|--------|------------|
+| Contracts, `/api/v1/*`, auth, DB, entitlements | UI, widgets, HealthKit / Health Connect, IAP / Play Billing, local storage |
+
+After editing `packages/contracts/metadata.json`, run `./scripts/sync-contracts.sh` (generates Swift + Kotlin manifests and syncs web).
+
+## Implementation rules
+
+- Port features **against the API**, not by copying App Group JSON to Android.
+- No mock user data in production paths; use real API / `not_configured` stubs.
+- Keep platform extras on-platform (iOS Live Activity; Android foreground service / widgets).
+- Prefer updating contracts + API once over duplicating product IDs, routes, or plan catalogs in either client.

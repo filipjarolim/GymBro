@@ -1,0 +1,3 @@
+# Readable when a task needs one key, but too noisy to index.
+apps/ios/Shared/Localizable.xcstrings
+web/package-lock.json

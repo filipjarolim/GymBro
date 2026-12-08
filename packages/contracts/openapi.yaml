@@ -1,0 +1,84 @@
+openapi: 3.1.0
+info:
+  title: GymBro Public API
+  version: 1.0.0
+  description: >
+    Shared HTTP contract for iOS and Android clients. Paths must stay aligned with
+    packages/contracts/metadata.json api.routes.
+servers:
+  - url: https://web-one-opal-24.vercel.app
+paths:
+  /api/health:
+    get:
+      operationId: health
+      summary: Liveness probe
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok:
+                    type: boolean
+  /api/v1/config:
+    get:
+      operationId: getConfig
+      summary: Public remote config (product, features, monetization catalog)
+      responses:
+        "200":
+          description: Remote config snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RemoteConfig"
+  /api/v1/compatibility:
+    get:
+      operationId: getCompatibility
+      summary: Client version gates
+      responses:
+        "200":
+          description: Minimum OS and API versions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Compatibility"
+  /api/v1/entitlements:
+    get:
+      operationId: getEntitlements
+      summary: Entitlement snapshot for anonymous or signed-in users
+      responses:
+        "200":
+          description: Entitlements
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+components:
+  schemas:
+    Compatibility:
+      type: object
+      required: [minIOS, minAndroid, minAPIVersion, supportedAPIVersions, forceUpgrade]
+      properties:
+        minIOS:
+          type: string
+          example: "26.0"
+        minAndroid:
+          type: string
+          description: Minimum Android API level as a decimal string
+          example: "26"
+        minAPIVersion:
+          type: string
+        supportedAPIVersions:
+          type: array
+          items:
+            type: string
+        forceUpgrade:
+          type: boolean
+    RemoteConfig:
+      type: object
+      additionalProperties: true
+      description: Mirrors packages/contracts/metadata.json via publicConfig()

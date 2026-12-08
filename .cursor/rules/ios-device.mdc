@@ -1,0 +1,13 @@
+---
+description: After iOS changes, build and launch on Filip's physical iPhone
+alwaysApply: true
+---
+
+# Physical iPhone
+
+After any change that ships in the iOS app (`apps/ios` Swift, assets, strings, `project.yml`, widgets, intents):
+
+1. From the repo root, run `./scripts/run-ios-device.sh` once.
+2. The script generates the Xcode project, builds Debug, installs, and launches on Filip's iPhone. The device id is the script default. Do not target a simulator. Do not call `xcodebuild` or `simctl` yourself.
+3. Skip this when the change is only Android, web, docs, or contracts and no iOS source changed.
+4. If it fails, stop and report the first error. Do not retry on a simulator.

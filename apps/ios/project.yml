@@ -1,0 +1,110 @@
+name: GymBro
+packages:
+  MuscleMap:
+    url: https://github.com/melihcolpan/MuscleMap.git
+    from: 1.6.4
+  mlx-swift-lm:
+    url: https://github.com/ml-explore/mlx-swift-lm
+    from: 3.33.0
+  swift-huggingface:
+    url: https://github.com/huggingface/swift-huggingface
+    from: 1.0.1
+  swift-transformers:
+    url: https://github.com/huggingface/swift-transformers
+    from: 1.4.0
+options:
+  bundleIdPrefix: com.filipjarolim
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  developmentLanguage: en
+  knownRegions:
+    - en
+    - cs
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_STRICT_CONCURRENCY: minimal
+    DEVELOPMENT_TEAM: 8SU46D9B79
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  GymBro:
+    type: application
+    platform: iOS
+    sources:
+      - path: GymBro
+        excludes:
+          - "**/*.entitlements"
+          - Features/Home/HomeDashboard.swift
+          - "Services/FoodCatalogLogic+Flavors.swift"
+          - Services/OpenFoodFactsAPI.swift
+          - Intents/GymBroAppIntents.swift
+          - Design/GymBroTheme.swift
+      - path: Shared
+    settings:
+      base:
+        ENABLE_TESTABILITY: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.filipjarolim.GymBro
+        PRODUCT_NAME: GymBro
+        INFOPLIST_FILE: GymBro/Info.plist
+        CODE_SIGN_ENTITLEMENTS: GymBro/GymBro.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIconWoman
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "GymBro reads steps, body metrics, active energy, and dietary data from Apple Health when you connect."
+        INFOPLIST_KEY_NSHealthUpdateUsageDescription: "GymBro saves completed workouts, active energy, and dietary protein to Apple Health when you connect."
+        INFOPLIST_KEY_NSCameraUsageDescription: "GymBro uses the camera to scan package barcodes and photograph meals."
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false
+    dependencies:
+      - target: GymBroWidgetExtension
+        embed: true
+      - package: MuscleMap
+        product: MuscleMap
+      - package: mlx-swift-lm
+        product: MLXLLM
+      - package: mlx-swift-lm
+        product: MLXLMCommon
+      - package: mlx-swift-lm
+        product: MLXFoundationModels
+      - package: mlx-swift-lm
+        product: MLXHuggingFace
+      - package: swift-huggingface
+        product: HuggingFace
+      - package: swift-transformers
+        product: Tokenizers
+    scheme:
+      testTargets:
+        - GymBroTests
+  GymBroTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: GymBroTests
+    dependencies:
+      - target: GymBro
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/GymBro.app/GymBro
+        BUNDLE_LOADER: $(TEST_HOST)
+  GymBroWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: GymBroWidget
+        excludes:
+          - "**/*.entitlements"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.filipjarolim.GymBro.widget
+        PRODUCT_NAME: GymBroWidget
+        INFOPLIST_FILE: GymBroWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: GymBroWidget/GymBroWidget.entitlements
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
